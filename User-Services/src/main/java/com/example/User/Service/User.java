@@ -1,14 +1,15 @@
 package com.example.User.Service;
 
-import lombok.*;
+import jakarta.persistence.*;
+import lombok.Data;
 
+@Entity
+@Table(name = "users") // "user" කියන එක H2 Database එකේ තහනම් වචනයක් නිසා Table නම "users" ලෙස වෙනස් කළා
 @Data
-@AllArgsConstructor
-@NoArgsConstructor
 public class User {
-
-    private String id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
     private String name;
     private String email;
-    private String address;
 }

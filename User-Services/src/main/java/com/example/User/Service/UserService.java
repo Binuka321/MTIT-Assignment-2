@@ -1,25 +1,26 @@
 package com.example.User.Service;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.Optional;
 
 @Service
 public class UserService {
 
-    private final List<User> users = new ArrayList<>();
-    private final AtomicLong idGenerator = new AtomicLong(1);
+    @Autowired
+    private UserRepository userRepository;
 
     public List<User> getAllUsers() {
-        return new ArrayList<>(users);
+        return userRepository.findAll();
     }
 
     public User saveUser(User user) {
-        if (user.getId() == null) {
-            user.setId(String.valueOf(idGenerator.getAndIncrement()));
-        }
-        users.add(user);
-        return user;
+        return userRepository.save(user);
+    }
+
+    // මෙතැනදී id එක Long විය යුතුයි
+    public Optional<User> getUserById(Long id) {
+        return userRepository.findById(id);
     }
 }
