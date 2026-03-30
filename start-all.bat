@@ -19,6 +19,6 @@ start "Product" cmd /k "cd /d "%~dp0Product-Service" && .\mvnw.cmd spring-boot:r
 timeout /t 5 /nobreak >nul
 
 echo Starting Api-Gateway...
-start "Api-Gateway" cmd /k "cd /d "%~dp0Api-Gateway" && mvn spring-boot:run -Dspring-boot.run.main-class=com.example.gateway.GatewayApplication"
+start "Api-Gateway" cmd /k "cd /d "%~dp0Api-Gateway" && .\mvnw.cmd spring-boot:run -Dspring-boot.run.main-class=com.example.gateway.GatewayApplication"
 
 echo All start commands launched.
